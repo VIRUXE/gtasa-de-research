@@ -61,15 +61,21 @@ but GTA III / Vice City DE are out of scope — their paks were not analyzed.
 
 Resolved: build identity; full entry-type identification; code-layer mapping and
 inventory (1,982 code packages; blueprint functions and native regions extracted
-locally); changes-vs-classic mapping.
+locally); changes-vs-classic mapping; measured feature maps — localization
+classification (18,450 keys), blueprint system tagging (2,216 functions), native
+ownership (2,053/3,054 assigned), and behavioral spot-checks (six systems).
 
 Open items (results land here as sanitized summaries):
 
 - Structure of the RAGE-bridge `metadata.dat` beyond its marker and payload nature.
-- Module attribution for parts of the native analysis (candidate regions whose
-  owning module is unverified).
+- 1,001 native region candidates without ownership evidence (attribution ceiling
+  without runtime observation).
+- GPS route calculation and checkpoint-restoration internals (UI confirmed,
+  mechanics unresolved).
 - Runtime activation of packaged features (DLSS, worldcomp streaming) —
   packaged ≠ necessarily enabled.
+- Mission/script logic diffs, asset-level new/upscaled/redrawn classification,
+  audio re-encode diffs.
 
 ## Trademark notice
 

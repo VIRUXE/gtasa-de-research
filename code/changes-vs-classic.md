@@ -89,3 +89,45 @@ highest-value native target:
 4. Gameplay blueprints: aiming, wheels, checkpoint saves, UI.
 5. Save/settings, radio/media removals.
 6. Engine boilerplate — skip.
+
+## Measured feature map (build 1.0.17.37984884)
+
+Follow-up research completed the picture with three measured maps (local
+deliverables; summarized here as facts, per the repo's no-data rule):
+
+**Localization** — 18,450 deduplicated English keys classified against the classic
+text: 16,010 classic matches, 675 new-feature candidates (34 high-confidence),
+691 changed, 1,074 undecided. New systems corroborated in code or press:
+checkpoint saves + retry with protected autosaves, radio/weapon wheels, GPS route
+(replaces the classic follow-the-icon tutorial), color-blind mode, text-size
+accessibility, gyro controls, modern drive-bys, DLSS/HDR display labels,
+achievement/cheat restrictions, Social Club/profile strings. Undecided oddities:
+a "DirectX 12" display label (config says D3D11) and a literal "RTX (unimpl)"
+string. Limits: strings prove evidence, not runtime availability.
+
+**Blueprint code** — all 2,216 decoded functions tagged into 16 systems, none
+unplaced. Largest: UI/menus 655, HUD/radar/map 544, lighting/sky/weather 345,
+vehicles 115, world/props 112, controls 84, Social Club 71, settings 64,
+save/checkpoint 46, missions 43, peds 42, audio 33, markers 32, effects 17,
+weapons/aiming 11, bridge glue 2. All 675 native function imports (317 distinct)
+resolve to local calls/events across 214 packages — every one under
+`/Script/GTABase`; zero Gameface/rageunreal imports appear in blueprints.
+
+**Native ownership** — of 3,054 unverified region candidates: GTABase 1,669
+(710 high-confidence, direct descriptor/accessor/registration evidence for 800
+overall), UE4 engine 384, unknown 1,001. Gameface/rageunreal natives lie outside
+the candidate subset. A systematic name offset was identified affecting 552 paired
+metadata accessors.
+
+**Behavioral spot-checks** (static, DE vs classic source): mission-retry callback
+and autosave slot protection are DE-new; the radio wheel replaces the classic
+list; waypoints already existed in classic (routing is the open part); display
+settings gained a keep/revert rollback flow; radar uses scene capture with
+interior-specific materials; lighting adds a wind floor, heat-haze control, and
+quality-dependent wet roads.
+
+**Remaining gaps**: runtime availability (packaged ≠ enabled); 1,001 unknown
+natives without runtime observation; GPS routing and checkpoint-restoration
+internals; mission/script logic diffs; post-Patch-6 features (absent from this
+build); asset-level new/upscaled/redrawn classification; audio re-encode diffs.
+
