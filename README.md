@@ -53,6 +53,9 @@ but GTA III / Vice City DE are out of scope — their paks were not analyzed.
    cited to a public source.
 3. **Tools are links, not vendored.** Nothing game-derived is bundled here.
 4. **Not legal advice.** LEGAL.md is an engineering's read of the terms.
+5. **Work items link here, not duplicate.** Downstream task trackers (e.g.
+   rage-cli feature issues) reference this repo for findings instead of restating
+   them — one canonical source, no drift.
 
 ## Status
 
