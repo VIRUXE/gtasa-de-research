@@ -71,6 +71,34 @@ DE runs re-implemented classic game logic on UE4 through a bridge layer:
 This layer is the highest-value target for understanding "what DE added": it is the
 glue between classic-style game functions and the UE4 presentation layer.
 
+## Lighting architecture (decoded)
+
+DE splits lighting into a level-side controller, a sky actor, and light/post-process
+assets (measured on build 1.0.17.37984884):
+
+- `NewSkyLighting_C extends LevelScriptActor` and implements `BI_LightingSubLevel`.
+  It holds references to `BP_GTA_ProceduralSky`, sun/moon directional lights
+  (`BP_Exterior_DL_Sun`, `BP_Exterior_DL_Moon`), `BP_Exterior_Skylight`, and two
+  `BP_ExteriorPostProcess` volumes; exposes editable HeatHazeAmount / WindPower /
+  WindDir plus a `PostAdrenaline` MaterialInstance; and drives the look through UE4
+  material-parameter setters rather than fixed constants.
+- `SAWorld` fetches the lighting level at runtime
+  (`GTALevelScriptActor.GetSkyLightingLevel` → cast to `BI_LightingSubLevel`) —
+  lighting is streamed per sublevel, consistent with the worldcomp streaming system.
+- `BP_GTA_ProceduralSky` (36 functions) carries the presentation: time-based curves,
+  materials, clouds, lightning; the sun-direction calculation is guarded by
+  `IsServer`. Time flows through the bridge (`GTAActor.GetTimeOfDay`, `TimeChanged`).
+- Several level-side interface functions (`UpdateSkyColors`, `UpdateLightColors`,
+  `UpdateCCTV`) return immediately in decoded paths — the interface remained, the
+  bodies moved to the sky actor.
+- Verified deltas vs classic: a wind floor (`max(WindPower, 0.07)` — classic clipped
+  from above); heat haze uses a binary blend weight with the amount passed to the
+  material separately; wet-road decals are gated by `r.MaterialQualityLevel == 1`
+  and nonzero wetness (classic instead modulated reflection-sprite intensity);
+  `UpdateAdrenaline`/`PostAdrenaline` hooks have no identified classic counterpart.
+- The clock algorithm itself is not revealed statically (native time calls route
+  through vtable offsets); weather-schedule changes are not establishable from code.
+
 ## Classic data bundled in (context, not code)
 
 `Gameface/Content/OriginalData/**` ships the classic game's data inside DE
